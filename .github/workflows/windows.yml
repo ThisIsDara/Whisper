@@ -1,0 +1,260 @@
+name: Windows build
+
+# Builds the application from the source-only public tree and, for a v* tag,
+# publishes a portable ZIP. The tree carries no test sources, so there is no
+# test step here; the private development repository owns the suites.
+#
+# No Kick OAuth credentials are passed: CMake's
+# WHISPER_KICK_CLIENT_ID / WHISPER_KICK_CLIENT_SECRET stay empty, the build is
+# legal (auth is optional by design), and released binaries read chat
+# anonymously while sign-in answers "not configured". Add the values here only
+# once the owner moves to a token proxy.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  QT_VERSION: "6.12.0"
+  QT_DIR: "C:\\Qt\\6.12.0\\mingw_64"
+  MINGW_DIR: "C:\\Qt\\Tools\\mingw1310_64"
+
+jobs:
+  build:
+    name: Build and package (MinGW 13.1)
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.project-version.outputs.value }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the project version from CMakeLists.txt
+        id: project-version
+        shell: pwsh
+        run: |
+          $match = Select-String -Path CMakeLists.txt `
+            -Pattern 'project\(\s*Whisper\s+VERSION\s+([0-9]+\.[0-9]+\.[0-9]+)' |
+            Select-Object -First 1
+          if (-not $match) {
+            throw "CMakeLists.txt carries no project(Whisper VERSION x.y.z)"
+          }
+          $version = $match.Matches[0].Groups[1].Value
+          "value=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Whisper $version"
+
+      - name: Require the tag to equal the project version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart("v")
+          $projectVersion = "${{ steps.project-version.outputs.value }}"
+          if ($tag -ne $projectVersion) {
+            throw "Tag ${{ github.ref_name }} does not match the CMake project version $projectVersion"
+          }
+
+      - name: Restore the pinned Qt kit
+        id: qt
+        uses: actions/cache@v4
+        with:
+          path: |
+            C:\Qt\6.12.0
+            C:\Qt\Tools\mingw1310_64
+            C:\Qt\Tools\Ninja
+          key: qt-6.12.0-mingw1310-ninja1121-v2
+
+      # aqtinstall cannot resolve Qt 6.12 on Windows: the repository moved the
+      # per-architecture metadata to qt6_6120/qt6_6120_mingw/ while aqt still
+      # probes qt6_6120/qt6_6120 (miurahr/aqtinstall#1022, open). The script
+      # reads the same public listing, verifies each archive's SHA-1 and
+      # extracts the kit CMakePresets.json expects.
+      - name: Install Qt, the MinGW toolchain and Ninja
+        if: steps.qt.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: python .github/scripts/install-qt-kit.py --root C:\Qt
+
+      - name: Assert the kit matches CMakePresets.json
+        shell: pwsh
+        run: |
+          $expected = @(
+            "$env:QT_DIR\bin\windeployqt.exe",
+            "$env:QT_DIR\lib\cmake\Qt6\Qt6Config.cmake",
+            "$env:MINGW_DIR\bin\g++.exe",
+            "C:\Qt\Tools\Ninja\ninja.exe"
+          )
+          $missing = @($expected | Where-Object { -not (Test-Path -LiteralPath $_) })
+          if ($missing.Count -gt 0) {
+            throw "Qt kit is incomplete, missing: $($missing -join ', ')"
+          }
+
+      - name: Configure
+        shell: pwsh
+        run: cmake --preset default
+
+      - name: Build
+        shell: pwsh
+        run: cmake --build --preset default
+
+      - name: Deploy, verify and package
+        shell: pwsh
+        run: |
+          $version = "${{ steps.project-version.outputs.value }}"
+          $stage = "build\deploy"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item -LiteralPath "build\Whisper.exe" -Destination "$stage\Whisper.exe"
+
+          $env:PATH = "$env:QT_DIR\bin;$env:MINGW_DIR\bin;$env:PATH"
+          $deployOutput = & "$env:QT_DIR\bin\windeployqt.exe" `
+            --no-translations --compiler-runtime --qmldir qml "$stage\Whisper.exe" 2>&1
+          $deployExit = $LASTEXITCODE
+          foreach ($line in @($deployOutput)) { Write-Host "windeployqt: $line" }
+          if ($deployExit -ne 0) {
+            Write-Warning ("windeployqt exited {0}; the MinGW kit ships no " +
+              "dxcompiler.dll/dxil.dll. The payload assertion below decides." -f $deployExit)
+          }
+
+          # Schannel only: the OS trust store, no OpenSSL DLLs to distribute.
+          Remove-Item -LiteralPath "$stage\tls\qopensslbackend.dll" -Force `
+            -ErrorAction SilentlyContinue
+
+          $required = @(
+            'Whisper.exe',
+            'Qt6Core.dll', 'Qt6Gui.dll', 'Qt6Qml.dll', 'Qt6Quick.dll',
+            'Qt6QuickControls2.dll', 'Qt6Network.dll', 'Qt6WebSockets.dll', 'Qt6Svg.dll',
+            'platforms\qwindows.dll',
+            'tls\qschannelbackend.dll', 'tls\qcertonlybackend.dll',
+            'imageformats\qwebp.dll', 'imageformats\qsvg.dll',
+            'libgcc_s_seh-1.dll', 'libstdc++-6.dll', 'libwinpthread-1.dll',
+            'D3Dcompiler_47.dll'
+          )
+          $missing = @($required | Where-Object {
+            -not (Test-Path -LiteralPath (Join-Path $stage $_))
+          })
+          if ($missing.Count -gt 0) {
+            throw "Deployed payload is incomplete, missing: $($missing -join ', ')"
+          }
+          $payloadFiles = (Get-ChildItem $stage -Recurse -File | Measure-Object).Count
+          Write-Host "Payload: $payloadFiles files, $((Get-Item "$stage\Whisper.exe").Length) byte exe"
+
+          @"
+          Whisper $version - Windows x64 portable build
+          ================================================================
+
+          This archive is a self-contained build of Whisper, a chat client for
+          kick.com. Unzip it anywhere and run Whisper.exe; there is no installer
+          and no administrator requirement.
+
+          Sign-in is disabled in this build. The binary is compiled without Kick
+          OAuth client credentials, so watching chat works anonymously while the
+          sign-in button reports that Kick sign-in is not configured.
+
+          Third-party components
+          ----------------------
+          Qt $env:QT_VERSION (Core, Gui, Qml, Quick, Quick Controls 2, Network,
+          WebSockets, Svg, Image Formats) - dynamically linked under the GNU
+          Lesser General Public License v3. Qt source: https://download.qt.io/
+          The LGPL v3 text ships with Qt and is available at
+          https://www.gnu.org/licenses/lgpl-3.0.txt
+
+          miniaudio 0.11.26 - public domain or MIT No Attribution, at your
+          option. https://github.com/mackron/miniaudio
+
+          Kick chat badge artwork (qml/badges) belongs to Kick and is bundled
+          only to display Kick's own badges in a Kick chat client.
+
+          This executable is not code-signed. Windows SmartScreen may warn on
+          first launch.
+          "@ | Set-Content -LiteralPath "$stage\THIRD-PARTY-NOTICES.txt" -Encoding utf8
+
+          $zip = "build\Whisper-$version-win64.zip"
+          Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
+          Compress-Archive -Path "$stage\*" -DestinationPath $zip -CompressionLevel Optimal
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
+          "$hash  Whisper-$version-win64.zip" |
+            Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
+          Get-Content -LiteralPath "$zip.sha256" | Write-Host
+          Write-Host "ZIP: $((Get-Item $zip).Length) bytes"
+
+      - name: Upload the portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Whisper-${{ steps.project-version.outputs.value }}-win64
+          path: |
+            build/Whisper-*-win64.zip
+            build/Whisper-*-win64.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish the GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download the packaged build
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create or update the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          ls -l artifacts
+
+          cat > release-notes.md <<EOF
+          ## Whisper $VERSION
+
+          Portable Windows x64 build (Qt ${{ env.QT_VERSION }} on MinGW, dynamically
+          linked, Schannel TLS only). Unzip and run \`Whisper.exe\`; no installer, no
+          administrator rights.
+
+          ### Sign-in is disabled in this build
+
+          The binary is compiled without Kick OAuth client credentials. Watching any
+          channel, emotes included, works anonymously. The sign-in button reports that
+          Kick sign-in is not configured, so sending messages and moderation are
+          unavailable until credentials are provisioned.
+
+          ### Verify the download
+
+          \`\`\`
+          $(cat artifacts/*.sha256)
+          \`\`\`
+
+          The executable is not code-signed, so Windows SmartScreen may warn on first
+          launch. Qt is used under the LGPL v3 and is redistributed as unmodified
+          shared libraries; dependencies and their licences are listed in
+          \`THIRD-PARTY-NOTICES.txt\` inside the archive.
+          EOF
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # The checksum line lives in the notes, so a rebuilt artifact must
+            # replace both, not just the upload.
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --notes-file release-notes.md
+            gh release upload "$TAG" artifacts/*.zip artifacts/*.sha256 \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Whisper $VERSION" \
+              --notes-file release-notes.md \
+              artifacts/*.zip artifacts/*.sha256
+          fi
