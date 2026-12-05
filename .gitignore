@@ -1,0 +1,6 @@
+# Build tree (CMakePresets binaryDir)
+build/
+
+# 04-01: a human's local Kick OAuth credentials override. Never committed;
+# the CMake build include()s it only when present.
+cmake/local-credentials.cmake
