@@ -1,0 +1,661 @@
+{
+  "version": 1,
+  "source": "https://kick.com/emotes/lastdudestanding",
+  "groups": [
+    "Global",
+    "Emojis"
+  ],
+  "note": "Kick's built-in Global and Emojis emotes; still frames only.",
+  "emotes": [
+    {
+      "id": "1730752",
+      "name": "emojiAngel",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730753",
+      "name": "emojiAngry",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579033",
+      "name": "emojiAstonished",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730754",
+      "name": "emojiAwake",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579036",
+      "name": "emojiBlowKiss",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730755",
+      "name": "emojiBubbly",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730756",
+      "name": "emojiCheerful",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730758",
+      "name": "emojiClown",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730759",
+      "name": "emojiCool",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730760",
+      "name": "emojiCrave",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730761",
+      "name": "emojiCry",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579040",
+      "name": "emojiCrying",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730762",
+      "name": "emojiCurious",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730765",
+      "name": "emojiCute",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730767",
+      "name": "emojiDead",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730768",
+      "name": "emojiDevil",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579041",
+      "name": "emojiDisappoint",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579042",
+      "name": "emojiDisguise",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730769",
+      "name": "emojiDJ",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730770",
+      "name": "emojiDown",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579044",
+      "name": "emojiEnraged",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579045",
+      "name": "emojiExcited",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579054",
+      "name": "emojiEyeRoll",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730772",
+      "name": "emojiFire",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730774",
+      "name": "emojiGamer",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730775",
+      "name": "emojiGlass",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730776",
+      "name": "emojiGoofy",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730782",
+      "name": "emojiGramps",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579046",
+      "name": "emojiGrimacing",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730785",
+      "name": "emojiGrin",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730786",
+      "name": "emojiGrumpy",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730787",
+      "name": "emojiHappy",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579047",
+      "name": "emojiHeartEyes",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730788",
+      "name": "emojiHmm",
+      "group": "Emojis"
+    },
+    {
+      "id": "4200908",
+      "name": "emojiHydrate",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730789",
+      "name": "emojiKing",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730790",
+      "name": "emojiKiss",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730791",
+      "name": "emojiLady",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579050",
+      "name": "emojiLaughing",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730792",
+      "name": "emojiLoading",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730794",
+      "name": "emojiLol",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730796",
+      "name": "emojiMan",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579051",
+      "name": "emojiMoneyEyes",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730798",
+      "name": "emojiNo",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730799",
+      "name": "emojiOof",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730800",
+      "name": "emojiOooh",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730802",
+      "name": "emojiOuch",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579052",
+      "name": "emojiPleading",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730803",
+      "name": "emojiRich",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730807",
+      "name": "emojiShocked",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730825",
+      "name": "emojiSleep",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730827",
+      "name": "emojiSmart",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579055",
+      "name": "emojiSmerking",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579057",
+      "name": "emojiSmiling",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730829",
+      "name": "emojiSorry",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730830",
+      "name": "emojiStare",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579058",
+      "name": "emojiStarEyes",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579059",
+      "name": "emojiSwearing",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579061",
+      "name": "emojiUnamused",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579062",
+      "name": "emojiVomiting",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730831",
+      "name": "emojiWink",
+      "group": "Emojis"
+    },
+    {
+      "id": "1579038",
+      "name": "emojiXEyes",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730834",
+      "name": "emojiYay",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730835",
+      "name": "emojiYes",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730839",
+      "name": "emojiYuh",
+      "group": "Emojis"
+    },
+    {
+      "id": "1730840",
+      "name": "emojiYum",
+      "group": "Emojis"
+    },
+    {
+      "id": "3753119",
+      "name": "asmonSmash",
+      "group": "Global"
+    },
+    {
+      "id": "5380971",
+      "name": "AURAPULSE",
+      "group": "Global"
+    },
+    {
+      "id": "5756662",
+      "name": "AYAYA",
+      "group": "Global"
+    },
+    {
+      "id": "5882722",
+      "name": "BANG",
+      "group": "Global"
+    },
+    {
+      "id": "4147910",
+      "name": "BBoomer",
+      "group": "Global"
+    },
+    {
+      "id": "39251",
+      "name": "beeBobble",
+      "group": "Global"
+    },
+    {
+      "id": "37217",
+      "name": "Bwop",
+      "group": "Global"
+    },
+    {
+      "id": "5756614",
+      "name": "CaptFail",
+      "group": "Global"
+    },
+    {
+      "id": "4148144",
+      "name": "catblobDance",
+      "group": "Global"
+    },
+    {
+      "id": "4147900",
+      "name": "catKISS",
+      "group": "Global"
+    },
+    {
+      "id": "37218",
+      "name": "Clap",
+      "group": "Global"
+    },
+    {
+      "id": "5756616",
+      "name": "DanceDance",
+      "group": "Global"
+    },
+    {
+      "id": "5756666",
+      "name": "DonoWall",
+      "group": "Global"
+    },
+    {
+      "id": "4147914",
+      "name": "duckPls",
+      "group": "Global"
+    },
+    {
+      "id": "3645850",
+      "name": "EDDIE",
+      "group": "Global"
+    },
+    {
+      "id": "39265",
+      "name": "EDMusiC",
+      "group": "Global"
+    },
+    {
+      "id": "5756668",
+      "name": "EZ",
+      "group": "Global"
+    },
+    {
+      "id": "5756511",
+      "name": "FLASHBANG",
+      "group": "Global"
+    },
+    {
+      "id": "39402",
+      "name": "Flowie",
+      "group": "Global"
+    },
+    {
+      "id": "37243",
+      "name": "gachiGASM",
+      "group": "Global"
+    },
+    {
+      "id": "5756671",
+      "name": "GIGACHAD",
+      "group": "Global"
+    },
+    {
+      "id": "4055795",
+      "name": "GnomeDisco",
+      "group": "Global"
+    },
+    {
+      "id": "4148076",
+      "name": "HaHaa",
+      "group": "Global"
+    },
+    {
+      "id": "5273247",
+      "name": "highCortisol",
+      "group": "Global"
+    },
+    {
+      "id": "4148074",
+      "name": "HYPERCLAP",
+      "group": "Global"
+    },
+    {
+      "id": "5452913",
+      "name": "JudgeJackson",
+      "group": "Global"
+    },
+    {
+      "id": "4147902",
+      "name": "KEKBye",
+      "group": "Global"
+    },
+    {
+      "id": "37225",
+      "name": "KEKLEO",
+      "group": "Global"
+    },
+    {
+      "id": "37226",
+      "name": "KEKW",
+      "group": "Global"
+    },
+    {
+      "id": "5470844",
+      "name": "kickclassic",
+      "group": "Global"
+    },
+    {
+      "id": "5339426",
+      "name": "kickDrops",
+      "group": "Global"
+    },
+    {
+      "id": "5756621",
+      "name": "kkHuh",
+      "group": "Global"
+    },
+    {
+      "id": "5273243",
+      "name": "lowCortisol",
+      "group": "Global"
+    },
+    {
+      "id": "37227",
+      "name": "LULW",
+      "group": "Global"
+    },
+    {
+      "id": "4148128",
+      "name": "mericCat",
+      "group": "Global"
+    },
+    {
+      "id": "5756381",
+      "name": "modCheck",
+      "group": "Global"
+    },
+    {
+      "id": "5273241",
+      "name": "MOGGED",
+      "group": "Global"
+    },
+    {
+      "id": "5756628",
+      "name": "MuteD",
+      "group": "Global"
+    },
+    {
+      "id": "5756504",
+      "name": "NODDERS",
+      "group": "Global"
+    },
+    {
+      "id": "5756602",
+      "name": "NugTime",
+      "group": "Global"
+    },
+    {
+      "id": "4055796",
+      "name": "ODAJAM",
+      "group": "Global"
+    },
+    {
+      "id": "37229",
+      "name": "OOOO",
+      "group": "Global"
+    },
+    {
+      "id": "5756623",
+      "name": "OuttaPocket",
+      "group": "Global"
+    },
+    {
+      "id": "4147892",
+      "name": "PatrickBoo",
+      "group": "Global"
+    },
+    {
+      "id": "37232",
+      "name": "PeepoClap",
+      "group": "Global"
+    },
+    {
+      "id": "37245",
+      "name": "peepoDJ",
+      "group": "Global"
+    },
+    {
+      "id": "5756675",
+      "name": "peepoRiot",
+      "group": "Global"
+    },
+    {
+      "id": "37233",
+      "name": "PogU",
+      "group": "Global"
+    },
+    {
+      "id": "37230",
+      "name": "POLICE",
+      "group": "Global"
+    },
+    {
+      "id": "5756627",
+      "name": "politeCat",
+      "group": "Global"
+    },
+    {
+      "id": "4147888",
+      "name": "ppJedi",
+      "group": "Global"
+    },
+    {
+      "id": "37234",
+      "name": "Prayge",
+      "group": "Global"
+    },
+    {
+      "id": "5756644",
+      "name": "ratJAM",
+      "group": "Global"
+    },
+    {
+      "id": "4148081",
+      "name": "Sadge",
+      "group": "Global"
+    },
+    {
+      "id": "5756676",
+      "name": "SenpaiWhoo",
+      "group": "Global"
+    },
+    {
+      "id": "5380973",
+      "name": "shoulderRoll",
+      "group": "Global"
+    },
+    {
+      "id": "5755651",
+      "name": "SIT",
+      "group": "Global"
+    },
+    {
+      "id": "5756632",
+      "name": "SUSSY",
+      "group": "Global"
+    },
+    {
+      "id": "37236",
+      "name": "ThisIsFine",
+      "group": "Global"
+    },
+    {
+      "id": "5756677",
+      "name": "TriKool",
+      "group": "Global"
+    },
+    {
+      "id": "3645849",
+      "name": "TRUEING",
+      "group": "Global"
+    },
+    {
+      "id": "4147884",
+      "name": "vibePls",
+      "group": "Global"
+    },
+    {
+      "id": "5756678",
+      "name": "WeirdChamp",
+      "group": "Global"
+    },
+    {
+      "id": "5756680",
+      "name": "WeSmart",
+      "group": "Global"
+    }
+  ]
+}

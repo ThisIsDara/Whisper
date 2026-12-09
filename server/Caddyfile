@@ -1,0 +1,5 @@
+# Caddy fronts the relay and handles automatic HTTPS (Let's Encrypt) for
+# {$DOMAIN}. Set DOMAIN in .env before `docker compose up -d`.
+{$DOMAIN} {
+	reverse_proxy relay:3000
+}
