@@ -1,0 +1,18 @@
+{
+  "name": "whisper-auth-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted OAuth relay for the Whisper desktop client: authorize, token exchange and refresh only.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/relay.test.js"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^10.0.0",
+    "fastify": "^5.0.0"
+  }
+}

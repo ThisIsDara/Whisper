@@ -1,0 +1,43 @@
+name: Relay
+
+# The self-hosted OAuth relay (server/) is a standalone Node service that the
+# desktop client signs in through. Its suite is network-free — a fake fetch
+# stands in for Kick's servers and the user registry uses an in-memory
+# database — so this job needs no secrets and no external services.
+#
+# Kept separate from the Windows build so a relay-only change is tested on its
+# own and the desktop job stays untouched. There is deliberately no `paths`
+# filter: the public repository is a source-only snapshot refreshed by
+# force-push, and GitHub cannot diff two unrelated commits, so a path filter
+# would silently skip this job.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Relay tests (Node 24)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run the relay suite
+        run: npm test
