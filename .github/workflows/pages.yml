@@ -1,0 +1,57 @@
+name: Website
+
+# Publishes website/ to the gh-pages branch, which GitHub Pages serves at
+# https://thisisdara.github.io/Whisper/. A site change on main reaches the live
+# site on its own; no hand-pushed branch is needed. This job is the only writer
+# of gh-pages, so the branch cannot drift from the site source.
+#
+# `main` is a source-only snapshot refreshed by force-push, so a refresh shares
+# no history with the previous commit. There is deliberately no `paths` filter:
+# GitHub cannot diff two unrelated commits, so a filter on `website/**` would
+# silently skip the deploy. The job runs on every main push instead and exits
+# without a commit when gh-pages already matches the site.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Publish the site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push website/ to gh-pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Work on a detached worktree of the published branch and copy the
+          # site over it wholesale, so a renamed or deleted asset goes away
+          # instead of lingering.
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" FETCH_HEAD
+          rsync -a --delete --exclude ".git" website/ "$RUNNER_TEMP/site/"
+          cd "$RUNNER_TEMP/site"
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "website/ already matches gh-pages; nothing to publish."
+            exit 0
+          fi
+
+          git commit -m "Deploy website from ${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages
