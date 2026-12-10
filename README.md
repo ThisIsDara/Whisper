@@ -16,8 +16,7 @@ embedded browser, no Electron.
 <p align="center">
   <img src="docs/preview.gif" width="720" alt="Whisper showing live chat, animated 7TV emotes, and a mention suggestion above the composer">
   <br>
-  <sub>Live chat, animated emotes, and mention autocomplete — a 9-second loop of the app.
-  <a href="docs/preview.mp4">Download the full-quality MP4</a>.</sub>
+  <sub>Live chat, animated emotes, and mention autocomplete</sub>
 </p>
 
 ---
