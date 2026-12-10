@@ -25,6 +25,9 @@
 
 html { scroll-behavior: smooth; }
 
+/* Keep anchored section headings clear of the sticky nav. */
+section[id] { scroll-margin-top: 76px; }
+
 body {
   background: var(--bg);
   color: var(--text);
