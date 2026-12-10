@@ -35,7 +35,7 @@
     </a>
     <nav class="nav__links" aria-label="Primary" data-i18n-attr="aria-label:navPrimary">
       <a href="#features" data-i18n="navFeatures">Features</a>
-      <a href="#native" data-i18n="navNative">Native</a>
+      <a href="#preview" data-i18n="navPreview">Preview</a>
     </nav>
     <div class="nav__actions">
       <button class="lang" type="button" data-lang-toggle aria-label="Switch to Farsi" title="Show this site in Farsi">
@@ -83,27 +83,18 @@
     </div>
   </section>
 
-  <section class="shot reveal">
-    <div class="shot__frame">
+  <section class="shot" id="preview">
+    <div class="shot__head reveal">
+      <h2 class="section-title" data-i18n="previewTitle">Native by design</h2>
+      <p class="section-sub" data-i18n="previewSub">No Electron, no Chromium, no web view.</p>
+    </div>
+    <div class="shot__frame reveal">
       <img src="assets/gifs/chat.gif" alt="Whisper showing live chat, animated emotes, and a mention suggestion" data-i18n-attr="alt:shotAlt">
     </div>
-    <div class="shot__stats">
+    <div class="shot__stats reveal">
       <div class="stat"><strong>0</strong><span data-i18n="statBrowsers">browsers embedded</span></div>
       <div class="stat"><strong>7TV</strong><span data-i18n="statEmotes">animated emotes</span></div>
       <div class="stat"><strong>Qt 6</strong><span data-i18n="statStack">C++ and QML</span></div>
-    </div>
-  </section>
-
-  <section class="openband" id="native">
-    <div class="openband__inner reveal">
-      <div class="openband__copy">
-        <h2 class="openband__title" data-i18n="nativeTitle">Native by design</h2>
-        <p class="openband__sub" data-i18n="nativeSub">C++ and Qt 6/QML. No Electron, no Chromium, no web view.</p>
-      </div>
-      <div class="openband__actions">
-        <a class="btn btn--ghost" href="https://github.com/ThisIsDara/Whisper" data-i18n="nativeSource">View source on GitHub</a>
-        <a class="btn btn--ghost" href="https://github.com/ThisIsDara/Whisper/issues" data-i18n="nativeBug">Report a bug</a>
-      </div>
     </div>
   </section>
 
