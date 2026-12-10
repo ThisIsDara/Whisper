@@ -1,0 +1,19 @@
+# Build tree (CMakePresets binaryDir)
+build/
+
+# 04-01: a human's local Kick OAuth credentials override. Never committed;
+# the CMake build include()s it only when present.
+cmake/local-credentials.cmake
+
+# Local reference clone of Chatterino (cited by research/STACK.md). Never
+# committed and never part of the build.
+/chatterino2/
+
+# Local debug/scratch output (CTest logs, console dumps, probes). Keep the
+# tracked CMakeLists.txt out of the txt rule.
+/*.log
+/*.txt
+!CMakeLists.txt
+
+# Machine-local generated planning cache.
+/.planning/research/.cache/

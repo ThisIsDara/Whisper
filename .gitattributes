@@ -1,0 +1,3 @@
+# Canonical working-tree and archive EOLs for Qt text resources.
+*.qml text eol=lf
+*.svg text eol=lf
