@@ -1,0 +1,56 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "Whisper default (Qt 6.12.0 MinGW 13.1 kit, Release)",
+      "description": "Configures against C:/Qt/6.12.0/mingw_64 with the bundled MinGW/Ninja toolchains (kit pivot recorded in the Task 1 checkpoint). Ninja is a single-config generator, so the build type lives here: Release adds -O3/-DNDEBUG so shipped binaries are optimized and asserts stay out of production.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PREFIX_PATH": "C:/Qt/6.12.0/mingw_64",
+        "CMAKE_C_COMPILER": "C:/Qt/Tools/mingw1310_64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "C:/Qt/Tools/mingw1310_64/bin/g++.exe",
+        "CMAKE_MAKE_PROGRAM": "C:/Qt/Tools/Ninja/ninja.exe"
+      },
+      "environment": {
+        "PATH": "C:\\Qt\\Tools\\mingw1310_64\\bin;C:\\Qt\\6.12.0\\mingw_64\\bin;$penv{PATH}"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Whisper debug (Qt 6.12.0 MinGW 13.1 kit)",
+      "description": "Debug counterpart with a separate build tree so it never flips the Release cache used for packaging.",
+      "inherits": "default",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "default",
+      "configurePreset": "default"
+    },
+    {
+      "name": "debug",
+      "configurePreset": "debug"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "default",
+      "configurePreset": "default",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
